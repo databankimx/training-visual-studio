@@ -20,7 +20,7 @@
       ]
     },
     "vscode": { "install": true, "winget": "Microsoft.VisualStudioCode", "extensions": [] },
-    "notepadPlusPlus": { "install": false, "winget": "Notepad++.Notepad++" },
+    "notepadPlusPlus": { "install": true, "winget": "Notepad++.Notepad++" },
     "buildTools": { "install": false }
   },
   "steps": [
