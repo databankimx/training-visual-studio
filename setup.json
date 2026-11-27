@@ -1,55 +1,47 @@
 {
+  "schemaVersion": 2,
   "name": "Working With Visual Studio",
   "folder": "training-visual-studio",
   "repoUrl": "https://github.com/databankimx/training-visual-studio.git",
-  "branch": "main",
-  "requirePowerShell7": false,
-  "requirements": [
-    {
-      "kind": "vcRuntime",
-      "id": "Microsoft.VCRedist.2015+.x64",
-      "checkFiles": [
-        "%SystemRoot%\\System32\\VCRUNTIME140.dll",
-        "%SystemRoot%\\System32\\MSVCP140.dll"
-      ],
-      "elevated": true
-    },
-    {
-      "kind": "winget",
-      "id": "Git.Git",
-      "check": "git",
-      "paths": [
-        "%ProgramFiles%\\Git\\cmd\\git.exe"
+  "branch": "dev",
+  "baseDirectory": "C:\\Development\\training",
+  "runTests": true,
+  "installs": {
+    "git": { "install": true, "winget": "Git.Git" },
+    "powershell7": { "install": true, "pinned": "7", "winget": "Microsoft.PowerShell" },
+    "node": { "install": true, "pinned": "24", "orNewer": true, "winget": "OpenJS.NodeJS.LTS" },
+    "vcRuntime": { "install": true },
+    "visualStudio": {
+      "install": true,
+      "pinned": "17",
+      "workloads": [
+        "Microsoft.VisualStudio.Workload.ManagedDesktop",
+        "Microsoft.Net.Component.4.8.TargetingPack"
       ]
     },
-    {
-      "kind": "winget",
-      "id": "OpenJS.NodeJS.LTS",
-      "check": "node",
-      "minimum": "24",
-      "paths": [
-        "%ProgramFiles%\\nodejs\\node.exe"
-      ]
-    },
-    {
-      "kind": "visualStudio",
-      "id": "Microsoft.VisualStudio.Community",
-      "workload": "Microsoft.VisualStudio.Workload.ManagedDesktop",
-      "override": "--quiet --wait --norestart --add Microsoft.VisualStudio.Workload.ManagedDesktop --includeRecommended"
-    }
-  ],
-  "npm": [
-    {
-      "folder": "lesson-runner",
-      "install": "auto",
-      "test": true
-    }
-  ],
-  "electron": {
-    "folder": "lesson-runner"
+    "vscode": { "install": true, "winget": "Microsoft.VisualStudioCode", "extensions": [] },
+    "notepadPlusPlus": { "install": false, "winget": "Notepad++.Notepad++" },
+    "buildTools": { "install": false }
   },
+  "steps": [
+    {
+      "name": "npm packages",
+      "type": "npm",
+      "folder": "lesson-runner",
+      "command": "ci",
+      "requires": [ "node" ]
+    },
+    {
+      "name": "Course tests",
+      "type": "npm-run",
+      "folder": "lesson-runner",
+      "script": "test",
+      "runTests": true,
+      "requires": [ "node" ]
+    }
+  ],
   "launch": {
-    "ide": "none",
+    "ide": "vscode",
     "kind": "electron",
     "folder": "lesson-runner"
   }
