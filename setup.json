@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "name": "Working With Visual Studio",
   "folder": "training-visual-studio",
   "repoUrl": "https://github.com/databankimx/training-visual-studio.git",
@@ -7,21 +7,23 @@
   "baseDirectory": "C:\\Development\\training",
   "runTests": true,
   "installs": {
-    "git": { "install": true, "winget": "Git.Git" },
-    "powershell7": { "install": true, "pinned": "7", "winget": "Microsoft.PowerShell" },
-    "node": { "install": true, "pinned": "24", "orNewer": true, "winget": "OpenJS.NodeJS.LTS" },
-    "vcRuntime": { "install": true },
+    "git": { "install": true, "required": true, "description": "Git, used to download and update this tutorial's code.", "winget": "Git.Git" },
+    "powershell7": { "install": true, "required": false, "description": "PowerShell 7, the shell that runs this tutorial's scripts.", "pinned": "7", "winget": "Microsoft.PowerShell" },
+    "node": { "install": true, "required": true, "description": "Node.js 24 or newer, used by the lesson runner and its npm packages.", "pinned": "24", "orNewer": true, "winget": "OpenJS.NodeJS.LTS" },
+    "vcRuntime": { "install": true, "required": true, "description": "Visual C++ runtime, needed by Node.js and the Electron lesson runner." },
     "visualStudio": {
       "install": true,
+      "required": true,
+      "description": "Visual Studio Community with the workloads this tutorial uses.",
       "pinned": "17",
       "workloads": [
         "Microsoft.VisualStudio.Workload.ManagedDesktop",
         "Microsoft.Net.Component.4.8.TargetingPack"
       ]
     },
-    "vscode": { "install": true, "winget": "Microsoft.VisualStudioCode", "extensions": [] },
-    "notepadPlusPlus": { "install": true, "winget": "Notepad++.Notepad++" },
-    "buildTools": { "install": false }
+    "vscode": { "install": true, "required": false, "description": "Visual Studio Code, the editor used in this tutorial, with its extensions.", "winget": "Microsoft.VisualStudioCode", "extensions": [] },
+    "notepadPlusPlus": { "install": true, "required": false, "description": "Notepad++, a simple text editor for viewing files.", "winget": "Notepad++.Notepad++" },
+    "buildTools": { "install": false, "required": false, "description": "Visual Studio Build Tools with the C++ workload, for native builds." }
   },
   "steps": [
     {
